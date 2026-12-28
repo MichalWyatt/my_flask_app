@@ -1,99 +1,79 @@
-# my_flask_app
-Updated Flask website with password update form, NIST password validation, and logging.
+# Flask Password Manager Site
 
-Collecting workspace information# FlaskLogin Application
+This is a small website built with Flask, a web framework for Python. Visitors can register, log in, and change their password. New passwords are checked against rules based on the NIST password guidelines, and failed login attempts are saved to a log file.
 
-## Overview
+## What I Built It With
 
-This is a simple Flask web application that demonstrates user registration, login, and password update functionalities. The application includes password validation adhering to NIST SP 800-63B guidelines and logs failed login attempts.
+- Python
+- Flask
+- HTML and CSS
+- Built with help from Grok
 
-## Features
+## What You Need
 
-- User Registration
-- User Login
-- Password Update
-- Password Validation
-- Logging of Failed Login Attempts
-- Dynamic Content Rendering
-- Responsive Design
+- Python 3
+- Flask, installed with pip (Python's package installer)
 
-## Project Structure
+## How to Run It
 
-```
-.idea/
-    .gitignore
-    FlaskLogin.iml
-    inspectionProfiles/
-        profiles_settings.xml
-    misc.xml
-    modules.xml
-    vcs.xml
-    workspace.xml
-failed_logins.log
-Final-FlaskApp.docx
-my_flask_app.py
-static/
-    paving1.jpeg
-    paving2.jpeg
-    paving3.jpg
-    paving4.jpeg
-    styles.css
-templates/
-    about.html
-    contact.html
-    home.html
-    login.html
-    register.html
-    update_password.html
-```
+Flask looks for web pages in a folder named `templates` and for CSS and images in a folder named `static`. In this repository those files are in the main folder, so move them first.
 
-## Installation
+1. Download or clone this repository and open the folder in a terminal.
+2. Create the two folders and move the files:
 
-1. Clone the repository:
-    ```sh
-    git clone <repository-url>
-    ```
-2. Navigate to the project directory:
-    ```sh
-    cd FlaskLogin
-    ```
-3. Install the required dependencies:
-    ```sh
-    pip install -r requirements.txt
-    ```
+   **Windows (Command Prompt)**
+   ```bat
+   mkdir templates
+   mkdir static
+   move *.html templates
+   move styles.css static
+   move paving*.jp*g static
+   ```
 
-## Running the Application
+   **Mac or Linux**
+   ```bash
+   mkdir templates static
+   mv *.html templates/
+   mv styles.css paving*.jp*g static/
+   ```
 
-1. Run the Flask application:
-    ```sh
-    python my_flask_app.py
-    ```
-2. Open your web browser and navigate to `http://127.0.0.1:5000/`.
+3. Install Flask:
 
-## Routes
+   ```bash
+   pip install flask
+   ```
 
-- `/` - Home page (requires login)
-- `/about` - About page (requires login)
-- `/contact` - Contact page (requires login)
-- `/register` - User registration page
-- `/login` - User login page
-- `/logout` - User logout
-- `/update_password` - Password update page (requires login)
+4. Start the website:
 
-## Password Validation
+   ```bash
+   python my_flask_app.py
+   ```
 
-The application validates passwords based on the following criteria:
-- At least 12 characters long
-- Contains at least 1 uppercase letter
-- Contains at least 1 lowercase letter
-- Contains at least 1 number
-- Contains at least 1 special character
-- Not a common password
+5. Open http://127.0.0.1:5000/ in a browser.
 
-## Logging
+## Pages
 
-Failed login attempts are logged to failed_logins.log with the timestamp, email, and IP address.
+- `/register`: create an account
+- `/login`: log in
+- `/`: home page (you must be logged in)
+- `/about`: about page for a sample paving company (you must be logged in)
+- `/contact`: contact page (you must be logged in)
+- `/update_password`: change your password (you must be logged in)
+- `/logout`: log out
 
-## License
+## Password Rules
 
-This project is licensed under the MIT License. See the LICENSE file for details.
+A new password must:
+
+- Be at least 12 characters long
+- Have at least 1 uppercase letter
+- Have at least 1 lowercase letter
+- Have at least 1 number
+- Have at least 1 special character
+- Not be a common password
+
+## Project Notes
+
+- Failed login attempts are written to `failed_logins.log` with the time, the email entered, and the IP address.
+- Accounts are kept in memory only, so new accounts and password changes are lost when the website stops.
+- This is a class project for learning. It is not meant to be a real, secure password manager.
